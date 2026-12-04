@@ -385,7 +385,7 @@
         (n.extra || []).map(function (e) { return '<li>' + link(e[0], '<span class="num">' + M.icon('arrowR', 'sm') + '</span>', e[1]) + '</li>'; }).join('') +
         kids.map(function (id) { return capLink(id, true); }).join('') + '</ul></li>';
     });
-    html += '</ul><div class="side-foot">Manual Modix BIG-Meter V4 · v' + M.version + '<br>Material de consulta interna. No sustituye la documentación oficial de Modix.</div>';
+    html += '</ul><div class="side-foot">Manual Modix BIG-Meter V4 · v' + M.version + '</div>';
     sb.innerHTML = html;
   };
   function bindSidebar() {
@@ -619,9 +619,7 @@
       }
     }
     if (!found) main.innerHTML = '<div class="page"><div class="empty-state">' + M.icon('help', 'xl') + '<h2>Página no encontrada</h2><p>La dirección «' + esc(full) + '» no existe en este manual.</p><p><a class="btn primary" href="#/">Volver al inicio</a></p></div></div>';
-    main.insertAdjacentHTML('beforeend', '<footer class="footer"><span><b>Manual interactivo Modix BIG-Meter V4</b> · División de Ingeniería · Autoridad del Canal de Panamá · versión ' + M.version + ' (' + M.fmtFecha(M.fecha) + ')</span>' +
-      '<span>Material de consulta interna. No es una publicación aprobada oficialmente por la Autoridad del Canal de Panamá ni por Modix. Herramienta educativa: no se conecta a la impresora ni envía comandos.</span>' +
-      '<span>Textos e imágenes de Modix Modular Technologies y Duet3D usados con fines internos de capacitación; consulte la ficha de cada imagen y la sección <a href="#/referencias">Referencias</a>.</span></footer>');
+    main.insertAdjacentHTML('beforeend', '<footer class="footer"><span>Manual interactivo Modix BIG-Meter V4 · División de Ingeniería · v' + M.version + '</span></footer>');
     M.renderSidebar();
     var sec = path.match(/^\/cap\/[\w-]+\/([\w-]+)$/);
     if (sec) { var el = document.getElementById('s-' + sec[1]); if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 40); }
