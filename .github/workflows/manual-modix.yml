@@ -12,11 +12,8 @@ concurrency:
   group: modix-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Obtener repositorio
         uses: actions/checkout@v6
@@ -57,6 +54,28 @@ jobs:
           else:
               raise RuntimeError("El sitio preparado no está disponible")
           PY
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - name: Esperar sincronización de GitHub Pages
+        run: sleep 20
       - name: Publicar página web
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Esperar si GitHub aún sincroniza el sitio
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - name: Reintentar publicación
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
