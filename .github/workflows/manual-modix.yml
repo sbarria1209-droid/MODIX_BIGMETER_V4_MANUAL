@@ -28,7 +28,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets data descargas documentos Manual-Modix-BigMeter-V4.html index.html .nojekyll README.md
           if ! git diff --cached --quiet; then
-            git commit -m "Guardar manual Modix completo y PDF original [skip ci]"
+            git commit -m "Actualizar manual Modix y PDF a v1.0.1 [skip ci]"
             git push
           fi
       - name: Configurar GitHub Pages
